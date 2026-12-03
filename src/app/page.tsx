@@ -1,47 +1,79 @@
 import Image from "next/image";
+import Link from "next/link";
+import { projects } from "@/lib/projects";
+import { Stretched, Tags, Window, container } from "@/components/ui";
+
+const people = [
+  { name: "viola he", handle: "v10101a" },
+  { name: "Jame Coyne", handle: "lo.fi.sci.fi" },
+];
+
+function Person({ name, handle }: { name: string; handle: string }) {
+  return (
+    <a
+      href={`https://www.instagram.com/${handle}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[var(--lime)] underline decoration-1 underline-offset-[6px] hover:decoration-2"
+    >
+      {name}
+    </a>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col bg-white px-6">
-      <div className="flex flex-1 flex-col items-center justify-center gap-4">
-        <Image
-          src="/sketch.png"
-          alt="Hand, heart, and computer sketch"
-          width={688}
-          height={546}
-          priority
-          className="h-auto w-56 opacity-50 sm:w-72"
-        />
-        <h1 className="text-center text-2xl font-normal tracking-tight text-black sm:text-4xl">
-          Computer Art, LLC
-        </h1>
-        <p className="max-w-md text-center text-sm font-normal text-neutral-600 sm:text-base">
-          Computer Art, LLC is a creative services and production company by
-          Viola He and Jame Coyne
+    <>
+      <header>
+        <h1 className="sr-only">Computer Art, LLC</h1>
+        {/* Wide banner: full width on desktop, a swipeable strip on phones. */}
+        <div className="overflow-x-auto sm:overflow-visible">
+          <Image
+            src="/images/comart.jpg"
+            alt="Computer Art, LLC — creative business for computers & artists. viola and Jame posing with laptops among office chairs, with old Mac file icons scattered around."
+            width={3200}
+            height={1000}
+            priority
+            sizes="(min-width: 640px) 100vw, 820px"
+            className="block h-64 w-auto max-w-none sm:h-auto sm:w-full"
+          />
+        </div>
+      </header>
+
+      <main className={`${container} pb-28`}>
+        <p className="mx-auto max-w-3xl py-20 text-center text-2xl leading-snug sm:py-28 sm:text-4xl">
+          Computer Art, LLC is a creative services and production company by{" "}
+          <Person {...people[0]} /> and <Person {...people[1]} />.
         </p>
-        <a
-          href="https://www.instagram.com/computerartllc"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-blue-700 underline underline-offset-4 hover:text-blue-900 sm:text-base"
-        >
-          Instagram
-        </a>
-      </div>
-      <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pb-6 text-center text-sm text-neutral-600">
-        <a
-          href="mailto:jame@computerart.llc"
-          className="underline underline-offset-4 hover:text-black"
-        >
-          jame@computerart.llc
-        </a>
-        <a
-          href="mailto:viola@computerart.llc"
-          className="underline underline-offset-4 hover:text-black"
-        >
-          viola@computerart.llc
-        </a>
-      </footer>
-    </main>
+
+        <h2 className="pb-12 text-[var(--lime)]">
+          <Stretched className="text-4xl sm:text-6xl">Recent projects</Stretched>
+        </h2>
+
+        <ul className="grid gap-20 md:grid-cols-2 md:gap-x-14">
+          {projects.map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}/`} className="group flex flex-col gap-5">
+                <Window
+                  title={p.window}
+                  shot={p.cover}
+                  priority={i === 0}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="transition-[transform,box-shadow] duration-200 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[10px_10px_0_rgba(0,0,0,0.35)]"
+                />
+                <h3 className="pt-5 text-[var(--lime)]">
+                  <Stretched className="text-3xl leading-none sm:text-4xl">{p.title}</Stretched>
+                </h3>
+                <Tags year={p.year} tags={p.tags} />
+                <p className="text-lg leading-relaxed">{p.summary}</p>
+                <span className="text-lg text-[var(--lime)] underline-offset-4 group-hover:underline">
+                  View project →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </>
   );
 }

@@ -5,6 +5,13 @@
   --font-serif: "Times New Roman", Times, serif;
 }
 
+:root {
+  /* Sampled from the group photo banner. */
+  --blue: #1500ff;
+  --lime: #ccff00;
+}
+
 body {
   font-family: var(--font-serif);
+  background: var(--blue);
 }
