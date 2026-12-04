@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Shot } from "@/lib/projects";
 
 /** Shared page width + side padding so header, content and footer line up. */
-export const container = "mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-16";
+export const container = "mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-14";
 
 /** Tall, squeezed Times, like the type in the banner. */
 export function Stretched({

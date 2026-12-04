@@ -10,7 +10,7 @@ type Win = { title: string; shot: Shot };
 // placement; the inner div carries the drag offset.
 const spots = [
   "absolute right-[-2%] bottom-[-26%] w-[58%] lg:right-0 lg:top-[7%] lg:bottom-auto lg:w-[40%]",
-  "absolute hidden lg:block right-[9%] bottom-[-16%] w-[34%]",
+  "absolute hidden lg:block right-[9%] bottom-[-12%] w-[34%]",
 ];
 
 /**
@@ -48,7 +48,7 @@ export function Collage({ main, extras }: { main: Win; extras: Win[] }) {
   });
 
   return (
-    <div className="relative mb-[30%] lg:mb-[12%]">
+    <div className="relative mb-[22%] lg:mb-[8%]">
       {wins.map((w, i) => (
         <div
           key={w.shot.src}

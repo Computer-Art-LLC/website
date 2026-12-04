@@ -24,9 +24,9 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full text-white selection:bg-[var(--lime)] selection:text-[var(--blue)]">
         {children}
-        <footer className="border-t border-white/20 py-6">
+        <footer className="border-t border-white/20 pb-3 pt-5">
           <div
-            className={`${edge} flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left`}
+            className={`${edge} flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left`}
           >
             <div className="flex items-center gap-3">
               <Image
@@ -34,7 +34,7 @@ export default function RootLayout({
                 alt="Hand, heart, and computer sketch"
                 width={688}
                 height={546}
-                className="h-auto w-12 opacity-80 invert"
+                className="h-auto w-10 opacity-80 invert"
               />
               <Stretched className="text-2xl text-[var(--lime)]">Computer Art, LLC</Stretched>
             </div>

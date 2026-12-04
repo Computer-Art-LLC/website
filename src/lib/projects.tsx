@@ -189,7 +189,7 @@ export const projects: Project[] = [
       </>,
     ],
     links: [],
-    credits: [{ ...us, role: "performance & software" }],
+    credits: [{ ...us, role: "performance & software by" }],
     extraCredits: [
       { role: "written & directed", names: ["viola he"] },
       { role: "original score", names: ["viola he"] },

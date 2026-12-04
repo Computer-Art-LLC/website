@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 /** Bold stretched role label over plain white names and notes. */
 function Credits({ credits }: { credits: Credit[] }) {
   return (
-    <dl className="flex flex-col gap-6">
+    <dl className="flex flex-col gap-4">
       {credits.map((c) => (
-        <div key={c.role} className="flex flex-col gap-0.5 text-lg leading-snug">
-          <dt className="pb-1">
+        <div key={c.role} className="flex flex-col text-lg leading-snug">
+          <dt className="pb-0.5">
             <Label>{c.role}</Label>
           </dt>
           {[...c.names, ...(c.notes ?? [])].map((n, j) => (
@@ -40,7 +40,7 @@ function Credits({ credits }: { credits: Credit[] }) {
 /** Additional credits: role on the left, names stacked on the right. */
 function MoreCredits({ credits }: { credits: Credit[] }) {
   return (
-    <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-4 text-lg leading-snug">
+    <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2.5 text-lg leading-snug">
       {credits.map((c) => (
         <div key={c.role} className="contents">
           <dt className="relative top-[2px]">
@@ -67,28 +67,28 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
-      <header className="border-b border-white/20">
-        <div className={`${edge} flex items-center justify-between gap-4 pb-4 pt-7`}>
+      <header>
+        <div className={`${edge} flex items-center justify-between gap-4 pt-7`}>
           <Link href="/" className="text-[var(--lime)]">
             <Stretched className="text-2xl sm:text-3xl">Computer Art, LLC</Stretched>
           </Link>
         </div>
       </header>
 
-      <main className={`${container} pb-28 pt-16 sm:pt-24`}>
-        <h1 className="pb-8 text-[var(--lime)]">
+      <main className={`${container} pb-14 pt-8 sm:pt-10`}>
+        <h1 className="pb-6 text-[var(--lime)]">
           <Stretched className="text-4xl leading-none sm:text-7xl">{p.title}</Stretched>
         </h1>
         <Tags year={p.year} tags={p.tags} />
 
-        <div className="mt-12">
+        <div className="mt-8">
           <Collage main={{ title: p.window, shot: p.cover }} extras={p.collage} />
         </div>
 
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col gap-5 lg:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col gap-4 lg:col-span-7">
             {p.body.map((para, j) => (
-              <p key={j} className="text-xl leading-relaxed">
+              <p key={j} className="text-xl leading-normal">
                 {para}
               </p>
             ))}
@@ -109,13 +109,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             )}
           </div>
 
-          <aside className="flex flex-col gap-10 border-t border-white/20 pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-1">
+          <aside className="flex flex-col gap-7 border-t border-white/20 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
             <Credits credits={p.credits} />
             {p.extraCredits && <MoreCredits credits={p.extraCredits} />}
           </aside>
         </div>
 
-        <figure className="mt-24">
+        <figure className="mt-16">
           <ul className="grid grid-cols-2 gap-2 sm:gap-3">
             {p.gallery.map((s) => (
               <li key={s.src} className={s.wide ? "col-span-2" : ""}>
@@ -136,11 +136,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </figure>
 
         {p.audience && (
-          <section className="mt-28">
+          <section className="mt-20">
             <h2 className="pb-6 text-[var(--lime)]">
               <Stretched className="text-4xl leading-none sm:text-5xl">{p.audience.heading}</Stretched>
             </h2>
-            <p className="max-w-2xl pb-10 text-xl leading-relaxed">{p.audience.intro}</p>
+            <p className="max-w-2xl pb-8 text-xl leading-normal">{p.audience.intro}</p>
             <ul className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
               {p.audience.items.map((a) => (
                 <li key={a.shot.src} className="flex flex-col gap-3">
@@ -164,7 +164,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         {next.slug !== p.slug && (
           <Link
             href={`/projects/${next.slug}/`}
-            className="group mt-24 flex flex-col items-end gap-3 text-right"
+            className="group mt-20 flex flex-col items-end gap-3 text-right"
           >
             <Label>Next project</Label>
             <span className="text-[var(--lime)] underline-offset-8 group-hover:underline">

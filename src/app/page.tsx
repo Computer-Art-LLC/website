@@ -40,8 +40,8 @@ export default function Home() {
         </div>
       </header>
 
-      <main className={`${container} pb-28`}>
-        <p className="mx-auto max-w-3xl py-20 text-center text-2xl leading-snug sm:py-28 sm:text-4xl">
+      <main className={`${container} pb-16`}>
+        <p className="mx-auto max-w-3xl py-14 text-center text-2xl leading-snug sm:py-20 sm:text-4xl">
           Computer Art, LLC is a creative services and production company by{" "}
           <Person {...people[0]} /> and <Person {...people[1]} />.
         </p>
